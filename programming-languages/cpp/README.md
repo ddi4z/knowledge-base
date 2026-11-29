@@ -116,3 +116,104 @@ A move operation need not manually transfer every member. Scalar values can be c
 
 
 The Rule of Three is still useful when a class directly manages a resource. In modern C++, prefer the **Rule of Zero**: use resource-managing types such as `std::vector` and smart pointers so the class usually needs no custom destructor or copy/move operations. If custom resource management is necessary, consider all five special member functions.
+
+# Pointers and references
+
+```cpp
+string name = "Dan";
+string* pName = &name;
+```
+
+The `&` operator obtains the address of a variable. Use `*` to obtain the value stored at a pointer:
+
+```cpp
+cout << *pName;
+```
+
+Dereferencing `pName` also allows the pointed-to value to be changed.
+
+Pointers store memory addresses. A pointer to an array can access the array through pointer arithmetic:
+
+```cpp
+int arr[3] = {10, 20, 30};
+int (*ptr)[3] = &arr;
+```
+
+Access an element through the pointer to the array as follows:
+
+```cpp
+cout << (*ptr)[i];
+```
+
+Without parentheses, `int* ptr(int, int)` declares a function named `ptr` that returns `int*`. Parentheses distinguish that declaration from a pointer to a function:
+
+```cpp
+int (*ptr)(int, int) = sm;
+```
+
+Call a function pointer with either of these forms:
+
+```cpp
+(*ptr)(3, 5);
+ptr(3, 5);
+```
+
+The expression `*ptr(3, 5)` is incorrect because function-call parentheses have higher precedence than the dereference operator. It is interpreted as `*(ptr(3, 5))`, which attempts to dereference the function's return value.
+
+## References
+
+A reference is an alias for an existing object:
+
+```cpp
+string& meal = food;
+```
+
+The `&` may appear in different positions between the type and the name:
+
+```cpp
+int& ref = x;
+int & ref = x;
+int &ref = x;
+```
+
+A reference cannot be null and cannot be reseated to refer to a different object.
+
+References are useful for passing objects to functions:
+
+```cpp
+void modify(int& x) {
+    x = 100;
+}
+
+modify(a);
+```
+
+A pointer can provide a similar behavior:
+
+```cpp
+void modify(int* x) {
+    *x = 100;
+}
+
+modify(&a);
+```
+
+The following syntax declares a reference to an array of three `int` values:
+
+```cpp
+int (&ref)[3];
+```
+
+An array of references is invalid in C++:
+
+```cpp
+int &ref[3];
+```
+
+The following syntax declares a reference to a function:
+
+```cpp
+int (&ref)(int, int) = sum;
+```
+
+A reference cannot be created without initialization.

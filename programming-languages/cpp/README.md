@@ -124,6 +124,14 @@ string name = "Dan";
 string* pName = &name;
 ```
 
+The `*` may appear in different positions between the type and the name:
+
+```cpp
+int* ptr;
+int * ptr;
+int *ptr;
+```
+
 The `&` operator obtains the address of a variable. Use `*` to obtain the value stored at a pointer:
 
 ```cpp

@@ -294,3 +294,36 @@ Organizations often collaborate with partners, suppliers, vendors, and contracto
 
 ![Microsoft Entra B2B](azure-entra-b2b.png)
 ![Microsoft Entra External ID for customers](azure-entra-external-id-for-customers.png)
+
+## Azure Role-Based Access Control
+
+The principle of least privilege says to grant only the access needed to complete a task. Azure role-based access control (Azure RBAC) applies permissions at a scope: a resource or set of resources to which access applies.
+
+Azure RBAC is hierarchical. Permissions granted at a parent scope are inherited by its child scopes. Azure Resource Manager provides a way to organize and secure cloud resources.
+
+## Zero Trust and Defense in Depth
+
+![Zero Trust guiding principles](zero-trust-guiding-principles.png)
+
+Traditional perimeter security assumed that something was trustworthy if it was on a particular network, connected through a VPN, or on a specific machine. Zero Trust rejects this assumption and verifies every request.
+
+![Traditional perimeter security compared with Zero Trust](traditional-perimeter-vs-zero-trust.png)
+![Defense in depth](defense-in-depth.png)
+
+## Microsoft Defender for Cloud
+
+Microsoft Defender for Cloud is a cloud security posture management and threat protection service. It monitors cloud, on-premises, hybrid, and multicloud resources and provides recommendations and alerts to improve security posture.
+
+Defender for Cloud helps harden resources, track risk, and respond to threats. Its native Azure integration means it can be enabled quickly and by default for most services.
+
+When needed, Defender for Cloud can deploy data collection components to provide security insights. Azure Arc can extend Microsoft Defender plans to non-Azure machines, and cloud security posture management (CSPM) capabilities can assess multicloud resources without agents.
+
+Defender for Cloud helps detect threats across:
+
+- **Azure PaaS services:** Detects threats across services such as App Service, Azure SQL, and Azure Storage.
+- **Azure data services:** Provides security assessments and recommendations for services such as Azure SQL and Storage.
+- **Networks:** Helps reduce brute-force exposure through controls such as just-in-time VM access and restrictive port policies.
+
+Defender for Cloud can also protect resources in other clouds, including AWS and GCP.
+
+![Microsoft Defender for Cloud capabilities](defender-for-cloud-capabilities.png)

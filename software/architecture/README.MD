@@ -113,3 +113,111 @@ represents this view.
 ### Data Model
 
 A data model is commonly represented as an entity-relationship diagram.
+
+## Component-and-Connector Structures
+
+In component-and-connector (C&C) structures, modules become executable
+components. C&C structures are therefore distinct from module structures and
+focus on dynamic behavior.
+
+The relationship between components is called an attachment.
+
+### Service Structure
+
+A service structure is based on services that interoperate, for example through
+messages.
+
+### Concurrency Structure
+
+In a concurrency structure, the units are components and their relationships
+are communication methods. It helps identify opportunities for parallel
+execution. Components are organized into logical threads, each representing
+a sequence of computations.
+
+## Allocation Structures
+
+### Deployment Structure
+
+The relationships in a deployment structure are "allocated to" and "migrates
+to." This structure can reveal many quality attributes, especially
+deployability. It describes how software elements execute on hardware
+elements and communicate across them.
+
+### Implementation Structure
+
+An implementation structure maps modules to concrete implementations in the
+different execution environments.
+
+### Work Assignment Structure
+
+A work assignment structure determines which team implements each component
+and has architectural and management implications. It also defines how teams
+communicate, such as through wikis or email.
+
+In general, structures are related in many-to-many relationships; they are not
+isolated.
+
+Create a structure only when it provides clarity and helps demonstrate
+satisfaction of quality attributes. In general, less is better.
+
+There are no inherently good or bad architectures—only architectures that
+fit their context better or worse.
+
+## Recommendations
+
+- An architecture should be designed by one person or a small group.
+- It should be based on quality attributes.
+- It should be based on views, which combine one or more structures.
+- Quality attributes should be prioritized early in development, although they
+  can be improved later.
+- The architecture should use incremental implementation to test ideas and
+  fail quickly. Skeletal implementations may be used.
+- Modules should be well defined according to information hiding and
+  separation of responsibilities. A component's internal information should
+  be changeable without affecting other components, typically through
+  abstractions.
+- Patterns and tactics should be used whenever possible.
+- A software architecture should not be tightly coupled to a specific tool
+  version. If it is, the design should make tool changes easy.
+- Modules that emit data should be separated from modules that produce data
+  so the system can evolve incrementally.
+- Modules and components are not always one-to-one, especially in concurrent
+  systems.
+- Each process should be written clearly so it can be moved to another
+  processor, even at runtime.
+- The architecture should use simple component interactions to improve
+  understanding, confidence, and operability.
+- The architecture should include a small, specific set of resource contention
+  areas whose resolution is clearly specified and maintained. For example, if
+  network utilization is a concern, the architect should provide and enforce
+  guidelines for each development team to maintain acceptable network traffic.
+  If performance is a concern, the architect should provide and enforce time
+  budgets.
+
+## Quality Attributes
+
+A quality attribute (QA) is a measurable or testable property of a system that
+indicates how well the system satisfies stakeholder needs beyond its basic
+function.
+
+A nonfunctional requirement is generally broader. For example, "the system
+must be fast." A quality attribute scenario is measurable: "the system must
+respond within 200 milliseconds." These terms are sometimes used
+synonymously.
+
+Teams and individuals use different vocabularies, which can lead to
+disagreement over whether a problem or solution addresses one quality
+attribute or another.
+
+Quality attributes can be dynamic or static.
+
+### Quality Attribute Scenario
+
+A scenario has six parts:
+
+- Stimulus: An event or action that occurs.
+- Source of stimulus: The entity that generates the stimulus.
+- Response: The activity performed after the stimulus.
+- Response measure: The measurable result or threshold.
+- Environment: The conditions in which the stimulus occurs.
+- Artifact: The system component or element affected.
